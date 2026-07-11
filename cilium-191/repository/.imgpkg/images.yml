@@ -1,0 +1,11 @@
+---
+apiVersion: imgpkg.carvel.dev/v1alpha1
+images:
+- annotations:
+    kbld.carvel.dev/id: registry.lvnlab.internal:4444/byo-addons/cni/isovalent/cilium:v1.19.1
+    kbld.carvel.dev/origins: |
+      - resolved:
+          tag: v1.19.1
+          url: registry.lvnlab.internal:4444/byo-addons/cni/isovalent/cilium:v1.19.1
+  image: registry.lvnlab.internal:4444/byo-addons/cni/isovalent/cilium@sha256:085159ac7e0a93233a647cd8e43a79c636b4dc993b6f4d6789ec652cf10bddf5
+kind: ImagesLock

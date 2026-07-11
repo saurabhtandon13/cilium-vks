@@ -1,0 +1,56 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+ name: carbon-wl01-cilium
+ namespace: carbon
+ annotations:
+   addons.kubernetes.vmware.com/package-install-destination: supervisor
+spec:
+ addonRef:
+   name: cilium
+ clusters:
+ - constraints:
+     expression: "cluster.cniRefName() == 'cilium'
+       && cluster.kubeProxyConfiguration().enabled == false"
+   selector:
+     matchLabels:
+       cluster.x-k8s.io/cluster-name: carbon-wl01
+ stopMatchingBehavior: Retain
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+ annotations:
+   clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+ name: carbon-wl01-cilium
+ namespace: carbon
+spec:
+ values:
+   MTU: 0
+   hubble:
+     enabled: true
+     relay:
+       enabled: true
+     ui:
+       enabled: true
+       service:
+         type: LoadBalancer
+     metrics:
+       enabled: true
+   prometheus:
+     enabled: true
+   operator:
+     prometheus:
+       enabled: true
+   policyEnforcementMode: default
+   l7Proxy: true
+   ingressController:
+     enabled: true
+   egressGateway:
+     enabled: true
+   gatewayAPI:
+     enabled: true
+   bpf:
+     masquerade: true
+   loadBalancer:
+     acceleration: best-effort

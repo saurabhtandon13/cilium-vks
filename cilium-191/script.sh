@@ -2,14 +2,14 @@
 
 export version01=v1.19.1
 export version02=1.19.1
-export registry="registry.vkslab.internal"
-export cert="/etc/docker/certs.d/registry.vkslab.internal/ca.crt"
+export registry="registry.lvnlab.internal:4444"
+export cert="/etc/docker/certs.d/registry.lvnlab.internal:4444/registry.crt"
 
 #helm repo add cilium https://helm.cilium.io/
 
 #helm repo update
 
-#helm pull cilium/cilium --version 1.19.0 --untar
+#helm pull cilium/cilium --version 1.19.1 --untar
 
 find cilium -type f -exec sed -i 's/registry-1.docker.io/$registry/g' {} \;
 
@@ -200,15 +200,15 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: addon-repo-allow-list-configmap
-  namespace: svc-tkg-domain-c1007
+  namespace: svc-tkg-domain-c2008
 data:
   addon-repo-allow-list: cni-addons-repository
 EOF
 
 
-#kubectl apply -f allow-list-cm.yaml 
+kubectl apply -f allow-list-cm.yaml 
 
-#kubectl apply -f repo.yaml
+kubectl apply -f repo.yaml
 
-#kubectl apply -f repo-install.yaml 
+kubectl apply -f repo-install.yaml 
 

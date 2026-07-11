@@ -1,0 +1,87 @@
+#  base64 -w 0 /etc/docker/certs.d/registry.corp.internal:8888/registry.corp.internal.cert | base64 -w 0
+apiVersion: v1
+data:
+  registry-cert: TFMwdExTMUNSVWRKVGlCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2sxSlNVWTBWRU5EUVRodFowRjNTVUpCWjBsVlEzbEJhbXRGY2k5RlJXaGFVV0k1VTJ0RE5uTnJNa1pVUVVSSmQwUlJXVXBMYjFwSmFIWmpUa0ZSUlU0S1FsRkJkMWw2UlV4TlFXdEhRVEZWUlVKb1RVTlJNRFI0UkdwQlRVSm5UbFpDUVdkTlFsVnNkVnBIYkdoTlVUUjNSRUZaUkZaUlVVaEVRVlpLWW0xU2NBcFpWRVZSVFVFMFIwRXhWVVZEWjNkSVdsaG9hR0pZUW5OYVZFVlNUVUU0UjBFeFZVVkRkM2RKVlVkV2VXTXlPWFZaVjNkNFJIcEJUa0puVGxaQ1FVMU5Da0p0YUdoamJVcDJZMnBCWlVaM01IbE9ha0V5VFVSbmQwNTZRVFZPUkZwaFJuY3dlazVxUVRKTlJGVjNUbnBCTlU1RVdtRk5Semg0UTNwQlNrSm5UbFlLUWtGWlZFRnJUazlOVWtGM1JHZFpSRlpSVVVsRVFXUkRXbGRzY1dGWE5XNU5Va0YzUkdkWlJGWlJVVWhFUVdSRFdsZHNjV0ZYTlc1TlVrRjNSR2RaUkFwV1VWRkxSRUZrYkdWSFJuUmpSM2hzVFZKRmQwUjNXVVJXVVZGTVJFRm9VVnBZU25waU1qVm9Za1JGV0UxQ1ZVZEJNVlZGUVhkM1QwMVVRWFZOVkZVMENreHFSWGxQUXpSNFRYcE5kMmRuU1dsTlFUQkhRMU54UjFOSllqTkVVVVZDUVZGVlFVRTBTVU5FZDBGM1oyZEpTMEZ2U1VOQlVVTm9OMjlXVWpsSWNtOEtWR05ETUZjdmVtZDJUWHB6ZWxsUk5FUkhVbUp2TjJSaFNGZEJMMWR6VDNGYVNrTlBVRXBsWVhZeU1HUlBhbkp4VEZKWVVtbDJSVXRLVUZSVUwwVnZZZ3BMUzNGdlRYUmFSbEpHU0cxa1QxbFRlbU5qUjBrMWVqaGFaREY1Y2pJdmJrOU1Rak5HVFdSaFVHRnVlRVppYTFaalZITlNSMUo1WTFjeVZDdEhiWGRYQ25ad1JVbEJheTlQY1dwRU5FcEpVVTVtUTJVdlpVZHhjREpoV1VFMVMxb3dWa0pXWkZFeE9GTjRjMGMzVjIxemFVcE5aazAzVTB0aFJFVlpSbWN2Tlc0S2RUTkJjemRvWkU1S1owaDVUVUUwZVRSSFNWUmxjVEpNWm5Ka1VYZE9TMVpyYWxOYU1IQlRRWGgxYzB4Wk1HMUJURWw2UVRGdldGSm1lRzVKYW1salFRcFZjamhVYlRGUmVtNXdhM2hCVEZaNVYxUnlaM0lyWW1KNldtRmtiMFpCS3poSE4wMW9TVlZFU21WQ01qRlFiRFp3WVZjeVVXcHRkMkV3VEVKTWJsTmFDa3R4WTI5eU1tczVjMWhRVlVSUlVUVm1UMUpRUlVsMU4zaFhjMmRDVG1sT09WUkdXVWxYVEZnMFF6TlZUV2d2V0U0NWRsZERVRGxPVXlzeGRtdEJTSEFLVWpSSGJ5dG5iRmxwYm5SeFNHZG9iR1EwZGxsamRGcEJZbkZUVUdaTk4wNUxjV2xMYUU5RFNuTklUMnczZGtOVE5HbHRNRlI2WVdWV1ZEVktXbFpYU0FwVk1XSnpZMm8zV1RaNlJtcHlVRWh2YTBOUFZtdEpOMEZ1ZEVoQlJtWlBlRVpNTURGa2VuazBiV1I2WlcxbE5GWnRhRXBKUzFaemVrRmtTRzV2T1dGcUNqQkRaelIxUkdkUGIzTjRkbU5IV2xJeVpVMDJUMEkzYm1kdlYycDRhM1JrVFN0aU1HZDROV1l4UkVWc1lUZ3pVbVExTkRCUldtUTBjbGtyVms1UFJrc0tRMmw0TVZKeksyODBkRFJsYURZclZGVnNaRWd5Tm1OaWVUTmpjR2x2UzBOTFJEYzFRMEYwUWk5a1VtMW9jRzlMYzJsQlIyUXpRbkoyU0VNNFNUY3ljZ3AyWmpkemFVWldiSFIzZFZWc2NFaDJVemhxUTBOUFdqZHljbTlpV1hBeFYwbFJTVVJCVVVGQ2J6UkhRVTFJTkhkSWQxbEVWbEl3YWtKQ1ozZEdiMEZWQ21odlYyWnpkWGhIUlhaU1JXbHJiVGhXYkhGV1VWZHRObk16TUhkRFVWbEVWbEl3VkVKQlNYZEJSRUZNUW1kT1ZraFJPRVZDUVUxRFFsQkJkMFYzV1VRS1ZsSXdiRUpCZDNkRFoxbEpTM2RaUWtKUlZVaEJkMFYzUkhkWlJGWlNNRkpDUVdkM1FtOWpSVU53TmtGb1ZFRmtRbWRPVmtoUk5FVkdaMUZWVHpsYWFncGxOMkUwYmtwbmNHdEhibWw1WjFGYWMwZFRVRGhvV1hkRVVWbEtTMjlhU1doMlkwNUJVVVZPUWxGQlJHZG5TVUpCUVV0UmRrNTJRM0p4UzBzcmJUTkRDblowY21Vd2FVbFVjM1V2VW1SdmJtVnpkbU0wV1ZwNFdWVTRaRzlCYWxCVlJEUjNSRmx0VkVWS05VRlVNMHBMVW1JM1NVUnNkSGRpUWs5TldGUjVSallLYmxJeFRUUk1ORFJSZFVZM2JUUlFhbE5KVEZKTWEzQnNLMVp3Y1dadGVGVlBWV05zT1cxeVdWZFFhbkJWU0cwelNuVXJjSGNyU21ONmJVaDJOR2RyYWdvNU0xcDVaVFZJVlM5NVNrTm5NVGhMY2tGelVrMUZVeXRxYTJoR2RsTjZWVEJQY1haT09GSmxTVGd6VkZneVpYTlpUSEJDWjBrek9IRTVNU3RsVURaSENsbGFlVmw2VVVWUk9YUXliMWx2VUZGWGVtcHZSM1IwU0ZCc1JqVTRPVGxPU1RCdU5URkZTMVV6UVZaSU5rMW9ORzV3Y3pSR1pGcFdjV2hvYjA5TFJtY0tSa3RNTW1Wd0wwUktaMGRKT0dwaFpsVXpiWEZrTVRremEwcHZkbFF2Wm5oTVJVTnRWMmhEZVUxT1V6ZzRkVEpEY1RkeWVrdEhUM2RXVTFGc1oxRklTd3BPVVU1MGNWbG1TWFZUVjFaaGFXMDFlRUp2VFVGSU1GQkZjWE56V0VaTE5FNURlVGwzTUZGbVVFMHdiRWxqYkhBM1JpdHFVblYzVm5GMFNubE9TMHhrQ2tkM1prMUhUWHBWUnpob1VYbExORWRCUlUxa09HdEdhamh0TVN0UVdGSkRVemN5YzI1cFdXUndURmxyVG5CaWIwZERTbm93VEdaSlRXMUxUWFEyT1VZS2IwOVZNMWRMTlZkUU9EaHRWVUpoUVdwS04xQTNTMjUwVEcxTFpHRnlRblpJZERkdWFrVkdlbnBvUVVoa1IwTk9VR3BFY25GRlV6RlhaRmMyUlZWWU5BcHVOMDlWWVRoT05tTnVkMDAyV0hFd1l6TmtZakpOVDNOalIwcFZWMFYwYWtsSmRqTk5hMmc1WnpNMllqRnllbTUxUm1sQmJURjJiRWswY0doQmVIWktDbmh4U1RJdk5YZDJVa05RU25GblVEUXlUVTVLVFVkMVpXVlVZVFJ3V0ROTUsyTlRlRFJsWldkRWRWVlpkU3RwU2xGbmJuZDNkWEpWTVU1VVJIZEJkbEVLZVU4NE56bHplRzVJVlhoeWVuUklkR3RYUlUxS1JHbENOa3BhYmdvdExTMHRMVVZPUkNCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2c9PQ==
+kind: Secret
+metadata:
+  name: air-wl02-user-trusted-ca-secret
+  namespace: air
+type: Opaque
+---
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: air-wl02
+  namespace: air
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks:
+        - 10.244.0.0/16
+    services:
+      cidrBlocks:
+        - 10.96.0.0/16
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.7.0
+      namespace: vmware-system-vks-public
+    version: v1.35.5---vmware.1-vkr.1
+    controlPlane:
+      replicas: 1
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: k8s-air-np01
+          metadata:
+            annotations:
+              run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "1"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: "5"
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 0
+          variables:
+            overrides:
+            - name: vmClass
+              value: k8s-worker
+    variables:
+      - name: vmClass
+        value: k8s-master
+      - name: storageClass
+        value: vks-storage-policy
+      - name: kubernetes
+        value:
+          etcdConfiguration:
+            maximumDBSizeGiB: 5
+          security:
+            podSecurityStandard:
+              audit: "privileged"                           
+              auditVersion: "latest"                         
+              enforce: "privileged"                          
+              enforceVersion: "latest"                       
+              warn: "privileged"                            
+              warnVersion: "latest"                         
+          certificateRotation:
+            enabled: true
+            renewalDaysBeforeExpiry: 90
+      - name: osConfiguration
+        value:
+          ntp:
+            servers:
+            - "ntp.broadcom.net"
+          sshd:
+            banner: "Security Warning Accessing the air-wl02 cluster"
+          trust:
+            additionalTrustedCAs:
+            - caCert:
+                secretRef:
+                  name: "air-wl02-user-trusted-ca-secret"
+                  key: registry-cert

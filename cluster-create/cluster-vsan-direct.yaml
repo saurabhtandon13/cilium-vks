@@ -1,0 +1,102 @@
+#  base64 -w 0 /etc/docker/certs.d/registry.corp.internal:8888/registry.corp.internal.cert | base64 -w 0
+#
+apiVersion: v1
+data:
+  registry-cert: TFMwdExTMUNSVWRKVGlCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2sxSlNVZEJha05EUVN0eFowRjNTVUpCWjBsVlRXVkZRbU12UzJaVlJGVlRZMDl1YVVKRlRVaHBkVzlNVmxFd2QwUlJXVXBMYjFwSmFIWmpUa0ZSUlU0S1FsRkJkMWw2UlV4TlFXdEhRVEZWUlVKb1RVTlJNRFI0UkdwQlRVSm5UbFpDUVdkTlFsVnNkVnBIYkdoTlVUUjNSRUZaUkZaUlVVaEVRVlpLWW0xU2NBcFpWRVZSVFVFMFIwRXhWVVZEWjNkSVdsaG9hR0pZUW5OYVZFVlNUVUU0UjBFeFZVVkRkM2RKVlVkV2VXTXlPWFZaVjNkNFJIcEJUa0puVGxaQ1FVMU5Da0p0YUdoamJVcDJZMnBCWlVaM01IbE9ha0Y2VFdwWmVFMTZVVFZOYW14aFJuY3dlazVxUVhwTmFrMTRUWHBSTlUxcWJHRk5TRlY0UTNwQlNrSm5UbFlLUWtGWlZFRnJUazlOVVRSM1JFRlpSRlpSVVVsRVFWWktZbTFTY0ZsVVJVOU5RWGRIUVRGVlJVSjNkMFpUVnpWcllWZEZlRVZFUVU5Q1owNVdRa0Z2VFFwQ01sWTBXVmN4ZDJKSFZYaEZWRUZRUW1kT1ZrSkJjMDFEUmtKc1kyNU9kbUp0Um5OTlUwVjNTSGRaUkZaUlVVUkVRbWg1V2xka2NHTXpVbmxsVXpWekNtUnROWE5aVjBsMVlWYzFNRnBZU25WWlYzZDNaMmRKYVUxQk1FZERVM0ZIVTBsaU0wUlJSVUpCVVZWQlFUUkpRMFIzUVhkblowbExRVzlKUTBGUlEzSUtXV1I2TTBkRlNqQndPWFJNT1hoVVkzZGtkbFpyV0dGaVpHTm9lVEpyYjBseWRrbDZaRkE0VkVaSVRreGtXaTl1YTFKVk1VcFBNR1ZRY2t4WlVVOWFNd3BWVUd0MVdTOVlTRk5MVFVrNVRITlhUM2R1Wm1aeE5UbDBlWGhNU0d4MlRuUnNSbTFsT0Rac1oxTjZMMWw2V1c1U2VYUkVkVTlJVlRoRk16SkdTMFJHQ25oMlUwZDNWVzh4ZWs5SVRXRnZZV0ZsYUdKNFdURnpObXBJU3pGUk1tNVZiRXR1UVRkR2JYVmxNQ3RETmxKeFprTTBTMUZVTm05Q2RHRndNbk1yZDIwS1QybGxSWGh4YkhkNE9HSXdTUzlPY0U0M2VteFZSbTVHVEc4MGEzVjJWazkwS3pOeGNXTklTMjFIYlM5VlVrdzRTbFJZYjBaNlJWbEZiek5VZVhwUlVBbzRjMWxCVEdOWVNsVlZUM0kzTlcxamVHMU9OUzlhTlZKNVRpOUdaVEZWT1ZWeWNWUkRja3hxV2toT05VUnlhR2RJV25wVE1qQnBaVGRrZFhZeGMwcEtDbFpGVVZoMlUyaHNjblYxYldKWldVMXlSR1JuYUZSelQzaFlRVkpVTldVck5GZFpaV1pKVjNVd1pFWnhaRlpKUkRkdFlrMVVlVUpuTDI1MlowUklZbklLY1VONFJqRlFiVkoyYVc1cWNua3pTV1kyWTBOTE9EY3lSSFZoTkVzclNUSXdPVlZsWjJkdloyVktSRVZIUVdseGVHY3hVM0p1T0VaSU1EQllSelJzYlFwT2FFWjJhVTVWUlZSVGFsa3hOblF5V1VOVWIzcHVTbWs1YWxSRWJrYzFWbTkzY1RGYVRqUTVaR2xDYkVkcVZTOUdiRTVhUzFWVEszVXhZMnRqUmpKeUNsUjNjVUp5UTJNeFYwSTBVa05aZWtreVJGUjFiVk5GVFU5aVFXZFJkbFpuU0ZaVVEyRldaRWgxYlZrME5XcDZiSFJvYmxOeFFsZzRlVE00T0U5cldHMEtka1JwVG1GYVpUSXhVWEl6YUV4eFQzVnhkVzlsWlVSQllVWjJiMkpPUjI4d1kzTktaVEZXUjNGMFNXUkdZa1ZVVlhncmF6QnBjWEpZWVRWMVRXTldTd3BZVmpjek5qSkRNbVJ4VWprdlp6TXlVRTlSYkd0b2JrbGhaa3BCYWtKdlJGVkROR0ZaVEc1TlNuZEpSRUZSUVVKdk5FZGlUVWxIV1UxQ09FZEJNVlZrQ2tsM1VWbE5RbUZCUmtwSE5qQlRibXByVEdKVldrWldlRTVCV2k5RlJXMUhZMHBXZFUxQmEwZEJNVlZrUlhkUlEwMUJRWGREZDFsRVZsSXdVRUpCVVVRS1FXZFVkMDFDVFVkQk1WVmtTbEZSVFUxQmIwZERRM05IUVZGVlJrSjNUVUpOUTJ0SFFURlZaRVZSVVdsTlEwTkRSMGhLYkZveWJIcGtTRW8xVEcxNE1ncGliWGhvV1drMWNHSnVVbXhqYlRWb1lrbGpSWGRMYUd0RGFrRmtRbWRPVmtoUk5FVkdaMUZWU1RsUVVteHJkRkoyT1ZkaFkwNXNPVTQxY25rMVpUTmxDamxxUlhkRVVWbEtTMjlhU1doMlkwNUJVVVZPUWxGQlJHZG5TVUpCUjFOV2NETjBORkZWYUZoQkwyZHFURFpIVUVKaWNrRjVNRVptUW5ReFZIY3piR1lLVnpCaVNVbFlWbVZEZGxGeVIwcDNOMnB1VFhoUVltVTNSMFZ0V2sxbk9EWXhRakJoUjNVNWF6TjFaRFpSU1ZReWJFdENkbWx5VmpneFNpczJUVlUwTHdwVmQwTndhRmRLUTBGelN6aEtPV1ZzV1hCR1puVlJlbVJ5UTJoTVJ6Qk5OakoxUnpOYWFrTnhkSFZpU2xvMFpVdEZPRTh2YUhGNFExQlVaSGxtZWpaTENta3hkMGx1ZEZFNVRHaEZUalZMVmxoaVpHSTFSVE5UWkZoMFNVUnFVM2x4TUhsUmNERlVTVTVTVDNKcE1WVm1NVk5PWkVWV2VVdDJjWE5xWlZKYU9EQUtSVTlsWVVzNVJXNW9SSEJGTDNZeE5qVTJjU3RtUVV4VUszTkpNbFEwZEVWWU0yaFJZMnBUZDFOVGRWZE1kMlExT1ZwVk1tRTRlVkp3TjJoaGFXUkZVZ294WTFrd2JuZHdRWEJJVWpSaFpGUjVjM1ZNWjI1aGRISkRaSGwwTVhWSVlXRkRiMjl5WTBka2RrRnZRMkZpYmsxVmFscG1NWEZaVDBGWFMyWTRhVWxyQ2xObmFtRm1RWFk1WTBnME1GTk9ha1Z2YkZCcVRVdE9Tek4xT1VFMFJEWnFiRXRPWmpaMVNuUnNhVEpNYTJWclFuZHpPWE5uUW5Kd1NVOUNNVkkwWld3S1dEWkljVnB2VTNwRVZHUnVMMk55VlRaVk1HZE1aVEpvWVdOR05XbDBhRGRZVFhaaFJ6Vm1RVlZCZVhaVVQwWlFPVzVNVTJWcGNsQk1kSElyYm1kUWR3cFFOa2hxTkdOMVYwcDRSMGsxVkVwRFpYbFhWM1ZvVTBwMlRDOVhZa013U1ZCUVNrZENPVVppVFN0bGJUazRVbWh6ZFhnNWRFb3lMM0U1V1hwdFQxRk5Dak5zV0dOSlZscHJVSHAxTTBoVE1FdFBlamhDZGxOR2FESmxObE15VmpCaFkxZzFPV1JTVlUxUmJIWm5PSGRYVlZkS2VtVkxNbWt5VkdsMlZua3lOR1VLYjFCU1VqUXhhVzlZTUZscFQxRlpZVmRTZW1kQ1UxUndXbWx2YlZnelpYTTNPRWxYU1U0MmVHaGljaTlxYWpaeVdVUXdlWGN6YlVGMk1Vb3pVakJrV2dvNVNUaFhMM0pCZGdvdExTMHRMVVZPUkNCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2c9PQ==
+kind: Secret
+metadata:
+  name: water-wl01-user-trusted-ca-secret
+  namespace: water
+type: Opaque
+---
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: water-wl01
+  namespace: water
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks:
+        - 10.244.0.0/16
+    services:
+      cidrBlocks:
+        - 10.96.0.0/16
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.6.0
+      namespace: vmware-system-vks-public
+    version: v1.35.2---vmware.1-vkr.3
+    controlPlane:
+      replicas: 3
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: k8s-water-np01
+          metadata:
+            annotations:
+              run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "2"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: "5"
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 1
+                maxUnavailable: 1
+          variables:
+            overrides:
+            - name: vmClass
+              value: k8s-worker
+    variables:
+      - name: vsphereOptions
+        value:
+          persistentVolumes:
+            availableStorageClasses:
+              - vks-storage-direct
+              - vks-storage-policy
+            defaultStorageClass: vks-storage-policy
+      - name: volumes
+        value:
+        - capacity: 5Gi
+          mountPath: /var/lib/test
+          name: vsan-direct
+          storageClass: vks-storage-direct
+      - name: vmClass
+        value: k8s-master
+      - name: storageClass
+        value: vks-storage-policy
+      - name: kubernetes
+        value:
+          etcdConfiguration:
+            maximumDBSizeGiB: 5
+          security:
+            podSecurityStandard:
+              audit: "privileged"                           
+              auditVersion: "latest"                         
+              enforce: "privileged"                          
+              enforceVersion: "latest"                       
+              warn: "privileged"                            
+              warnVersion: "latest"                         
+          certificateRotation:
+            enabled: true
+            renewalDaysBeforeExpiry: 90
+      - name: osConfiguration
+        value:
+          ntp:
+            servers:
+            - "ntp.broadcom.net"
+          sshd:
+            banner: "Security Warning Accessing the water-wl01 cluster"
+          trust:
+            additionalTrustedCAs:
+            - caCert:
+                secretRef:
+                  name: "water-wl01-user-trusted-ca-secret"
+                  key: registry-cert

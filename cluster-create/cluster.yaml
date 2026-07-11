@@ -1,0 +1,228 @@
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: garage-wl01
+  namespace: garage
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks:
+        - 10.244.0.0/16
+    services:
+      cidrBlocks:
+        - 10.96.0.0/16
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.6.0
+      namespace: vmware-system-vks-public
+    version: v1.35.2---vmware.1-vkr.3
+    controlPlane:
+      replicas: 1
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: k8s-carbon-np01
+          metadata:
+            annotations:
+              run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "2"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: "5"
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 1
+                maxUnavailable: 1
+          variables:
+            overrides:
+            - name: vmClass
+              value: k8s-worker
+    variables:
+      - name: vmClass
+        value: k8s-master
+      - name: storageClass
+        value: vks-storage-policy
+      - name: kubernetes
+        value:
+          etcdConfiguration:
+            maximumDBSizeGiB: 5
+          security:
+            podSecurityStandard:
+              audit: "privileged"                           
+              auditVersion: "latest"                         
+              enforce: "privileged"                          
+              enforceVersion: "latest"                       
+              warn: "privileged"                            
+              warnVersion: "latest"                         
+          certificateRotation:
+            enabled: true
+            renewalDaysBeforeExpiry: 90
+      - name: osConfiguration
+        value:
+          ntp:
+            servers:
+            - "ntp.broadcom.net"
+          sshd:
+            banner: "Security Warning Accessing the carbon-wl01 cluster"
+#         trust:
+#           additionalTrustedCAs:
+#           - caCert:
+#               secretRef:
+#                 name: "carbon-wl01-user-trusted-ca-secret"
+#                 key: registry-cert
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: garage-wl01-cert-manager
+  namespace: garage
+  annotations:
+    clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+spec:
+  addonRef:
+    name: cert-manager
+  clusters:
+  - selector:
+      matchLabels:
+        cluster.x-k8s.io/cluster-name: garage-wl01
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: garage-wl01-istio
+  namespace: garage # Your vSphere namespace
+  annotations:
+    clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+spec:
+  addonRef:
+    name: istio
+  clusters:
+  - selector:
+      matchLabels:
+        cluster.x-k8s.io/cluster-name: garage-wl01
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+  annotations:
+    clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+  name: garage-wl01-istio
+  namespace: garage  # Your vSphere namespace
+spec:
+  clusterName: garage-wl01
+  values:
+    istio:
+      namespace: "istio-system"
+      ambientMode:
+        enabled: true
+        ztunnel:
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+      istioCNI:
+        enabled: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+      enableStrictMTLS: false
+      gateways:
+        egress:
+          enabled: true
+          namespace: "istio-egress"
+          priorityClassName: ""
+          replicas: 1
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          autoscaling:
+            enabled: true
+            minReplicas: 1
+            maxReplicas: 5
+        ingress:
+          enabled: true
+          namespace: "istio-ingress"
+          priorityClassName: ""
+          replicas: 1
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          autoscaling:
+            enabled: true
+            minReplicas: 1
+            maxReplicas: 5
+      pilot:
+        priorityClassName: ""
+        replicas: 1
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2048Mi
+        autoscaling:
+          enabled: true
+          minReplicas: 1
+          maxReplicas: 5
+      support:
+        priorityClassName: ""
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 256Mi
+      meshConfig:
+        connectTimeout: "10s"
+        ingressControllerMode: "STRICT"
+        accessLogFile: ""
+        trustDomain: "cluster.local"
+        trustDomainAliases: []
+        enablePrometheusMerge: true
+        meshID: "carbon-wl01"
+        meshMTLS:
+          minProtocolVersion: "TLSV1_2"
+        enableDNSProxy: false
+        proxy:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+        waypoint:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+        enableTracing: true
+        extensionProviders:
+          - name: jaeger
+            opentelemetry:
+              port: 4317
+              service: jaeger-collector.istio-system.svc.cluster.local
+          - name: zipkin
+            zipkin:
+              port: 4317
+              service: jaeger-collector.istio-system.svc.cluster.local
+        defaultProviders:
+          tracing:
+            - jaeger

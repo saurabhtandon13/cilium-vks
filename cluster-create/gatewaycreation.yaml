@@ -1,0 +1,85 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: cloudapps-selfsigned-issuer
+  namespace: istio-ingress
+  labels:
+    app: cloudapps
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cloudapps-selfsigned-cert
+  namespace: istio-ingress
+  labels:
+    app: cloudapps
+spec:
+  isCA: true
+  commonName: "*.cloudapps.lvnlab.internal"
+  secretName: cloudapps-server-tls
+  dnsNames:
+    - "*.cloudapps.lvnlab.internal"
+  duration: 8760h
+  renewBefore: 240h
+  privateKey:
+    rotationPolicy: Always
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: cloudapps-selfsigned-issuer
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shared-gateway
+  namespace: istio-ingress
+  labels:
+    istio.io/ingress-use-waypoint: "true"
+  annotations:
+    cert-manager.io/cluster-issuer: cloudapps-selfsigned-issuer
+    cert-manager.io/common-name: "*.cloudapps.lvnlab.internal"
+    cert-manager.io/secret-name: cloudapps-server-tls
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "2048"
+    cert-manager.io/private-key-rotation-policy: Always
+    cert-manager.io/duration: 2160h
+    cert-manager.io/renew-before: 360h
+spec:
+  gatewayClassName: istio
+  listeners:
+  - name: https
+    port: 443
+    protocol: HTTPS
+    hostname: "*.cloudapps.lvnlab.internal"
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        name: cloudapps-server-tls
+    allowedRoutes:
+      namespaces:
+        from: All
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hubble-route
+  namespace: kube-system
+spec:
+  parentRefs:
+  - name: shared-gateway
+    namespace: istio-ingress
+  hostnames:
+  - hubble.cloudapps.lvnlab.internal
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: hubble-ui
+      port: 80

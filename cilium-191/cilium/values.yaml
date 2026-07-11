@@ -2008,7 +2008,7 @@ hubble:
       # -- Labels to be added for the Hubble UI service
       labels: {}
       # --- The type of service used for Hubble UI access, either ClusterIP or NodePort.
-      type: ClusterIP
+      type: LoadBalancer
       # --- The port to use when the service type is set to NodePort.
       nodePort: 31235
     # -- Defines base url prefix for all hubble-ui http requests.

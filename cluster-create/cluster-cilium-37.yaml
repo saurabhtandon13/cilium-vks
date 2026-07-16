@@ -37,11 +37,11 @@ spec:
     workers:
       machineDeployments:
         - class: node-pool
-          name: k8s-air-np01
+          name: k8s-air-np01-apps
           metadata:
             annotations:
               run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
-              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "1"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "2"
               cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: "3"
           deletion:
             order: Oldest
@@ -57,6 +57,47 @@ spec:
               value: k8s-worker
             - name: node
               value:
+                labels:
+                  type: apps
+                firewall:
+                  inboundRules:
+                  # Only Inbound rules are needed here (VXLAN, Health, ICMP)
+                  - fromPort: 8472
+                    protocol: udp
+                    toPort: 8472
+                  - fromPort: 4240
+                    protocol: tcp
+                    toPort: 4240
+                  - fromPort: 4244
+                    protocol: tcp
+                    toPort: 4244
+                  - fromPort: 31235
+                    protocol: tcp
+                    toPort: 31235
+                  - protocol: icmp
+        - class: node-pool
+          name: k8s-air-np01-egress
+          metadata:
+            annotations:
+              run.tanzu.vmware.com/resolve-os-image: "os-name=ubuntu,os-version=24.04"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: "2"
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: "3"
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 1
+                maxUnavailable: 1
+          variables:
+            overrides:
+            - name: vmClass
+              value: k8s-worker
+            - name: node
+              value:
+                labels:
+                  type: egress
                 firewall:
                   inboundRules:
                   # Only Inbound rules are needed here (VXLAN, Health, ICMP)

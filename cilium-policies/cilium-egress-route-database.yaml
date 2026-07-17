@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: cilium-egress-route-db
+  namespace: kube-system
+  labels:
+    app: node-egress-route
+spec:
+  selector:
+    matchLabels:
+      app: node-egress-route
+  template:
+    metadata:
+      labels:
+        app: node-egress-route
+    spec:
+      # --- NODE AFFINITY TARGETING egress=true ---
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: type
+                operator: In
+                values:
+                - "egress"
+      # -------------------------------------------
+      
+      hostNetwork: true
+      tolerations:
+      - operator: Exists
+        effect: NoSchedule
+      initContainers:
+      - name: setup-egress-pbr # setting up policy based routing for eth2 to avoid asymetric condition
+        image: mirror.gcr.io/library/alpine:3.18
+        securityContext:
+          privileged: true
+        command:
+        - /bin/sh
+        - -c
+        - |
+          set -e  # Exit immediately if any command fails
+
+          echo "Checking for eth2 interface..."
+          if ! ip link show eth2 > /dev/null 2>&1; then
+            echo "eth2 not found! Skipping."
+            exit 0
+          fi
+
+          ETH2_IP=$(ip -4 addr show eth2 | awk '/inet / {print $2}' | cut -d/ -f1)
+          if [ -z "$ETH2_IP" ]; then
+            echo "No IP found on eth2! Exiting with error."
+            exit 1
+          fi
+          echo "Found eth2 IP: $ETH2_IP"
+
+          echo "Cleaning up any existing table 102 rules..."
+          ip rule del from $ETH2_IP table 102 priority 102 2>/dev/null || true
+          ip route flush table 102 || true
+
+          echo "Applying policy-based routing rules using table 102..."
+          ip route add default via 172.30.0.49 dev eth2 table 102
+          ip route add 172.30.0.48/28 dev eth2 scope link table 102
+          ip rule add from $ETH2_IP lookup 102 priority 102
+
+          ip route flush cache
+          echo "Successfully configured PBR for $ETH2_IP on eth2!"
+      containers:
+      - name: pause
+        image: registry.k8s.io/pause:3.9

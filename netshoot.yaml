@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Pod
 metadata:
   labels:
-    ns: web
-  name: netshoot
-  namespace: demo
+    ns: db
+  name: netshoot-db
+  namespace: database
 spec:
   containers:
   - image: mirror.gcr.io/nicolaka/netshoot:v0.12

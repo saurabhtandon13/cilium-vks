@@ -98,6 +98,10 @@ spec:
               value:
                 labels:
                   type: egress
+                taints:
+                - key: work
+                  value: egress-node
+                  effect: NoSchedule
                 firewall:
                   inboundRules:
                   # Only Inbound rules are needed here (VXLAN, Health, ICMP)

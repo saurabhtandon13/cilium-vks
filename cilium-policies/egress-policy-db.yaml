@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumEgressGatewayPolicy
+metadata:
+  name: egress-policy-ns-db
+spec:
+  selectors:
+    - namespaceSelector:
+        matchLabels:
+          ns: "db"
+  destinationCIDRs:
+    - "0.0.0.0/0"
+  egressGateway:
+    interface: "eth2"
+    nodeSelector:
+      matchLabels:
+        type: "egress"

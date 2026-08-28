@@ -1,0 +1,74 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: cloudapps-selfsigned-issuer
+  namespace: kube-system
+  labels:
+    app: cloudapps
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cloudapps-selfsigned-cert
+  namespace: kube-system
+  labels:
+    app: cloudapps
+spec:
+  isCA: true
+  commonName: "*.cloudapps.lvnlab.internal"
+  secretName: cloudapps-server-tls
+  dnsNames:
+    - "*.cloudapps.lvnlab.internal"
+  duration: 8760h
+  renewBefore: 240h
+  privateKey:
+    rotationPolicy: Always
+    algorithm: ECDSA
+    size: 256:
+  issuerRef:
+    name: cloudapps-selfsigned-issuer
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shared-gateway
+  namespace: kube-system
+spec:
+  gatewayClassName: cilium-gateway
+  listeners:
+  - name: https
+    port: 443
+    protocol: HTTPS
+    hostname: "*.cloudapps.lvnlab.internal"
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        name: cloudapps-server-tls
+    allowedRoutes:
+      namespaces:
+        from: All
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hubble-httproute
+  namespace: kube-system
+spec:
+  parentRefs:
+  - name: shared-gateway
+    namespace: kube-system
+  hostnames:
+  - hubble.cloudapps.lvnlab.internal
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: hubble-ui
+      port: 80

@@ -1,0 +1,11 @@
+apiVersion: crd.antrea.io/v1beta1
+kind: ExternalIPPool
+metadata:
+  name: vks-egress-pool
+spec:
+  ipRanges:
+  - start: 192.168.80.100
+    end: 192.168.80.100
+  nodeSelector:
+    matchLabels:
+      egress-node: "true"

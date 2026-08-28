@@ -1,0 +1,10 @@
+apiVersion: crd.antrea.io/v1beta1
+kind: Egress
+metadata:
+  name: egress-webapps
+spec:
+  appliedTo:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: webapps
+  externalIPPool: vks-egress-pool

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netshoot
+  namespace: check02
+  labels:
+    component: netshoot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: netshoot
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        component: netshoot
+    spec:
+      containers:
+      - name: netshoot
+        image: nicolaka/netshoot
+        command: ["ping","localhost"]
+#      imagePullSecrets:
+#      - name: regcred

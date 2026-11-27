@@ -1,0 +1,10 @@
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: cilium
+  namespace: kube-system
+  annotations:
+    # Optional: Uncomment the line below to make Cilium the default IngressClass
+    # ingressclass.kubernetes.io/is-default-class: "true"
+spec:
+  controller: io.cilium/ingress

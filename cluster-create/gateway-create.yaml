@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
-  name: cilium-gateway
+  name: cilium
   namespace: kube-system
 spec:
   # This tells Kubernetes that Cilium is the controller managing this class

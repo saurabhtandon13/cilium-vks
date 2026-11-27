@@ -1,0 +1,195 @@
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: water-wl01
+  namespace: water
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks:
+        - 10.95.0.0/16
+    services:
+      cidrBlocks:
+        - 10.96.0.0/12
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.8.0
+      namespace: vmware-system-vks-public
+    version: v1.36.4---vmware.2-vkr.3
+    controlPlane:
+      replicas: 1
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: os-name=ubuntu, os-version=24.04
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: np01
+          metadata:
+            annotations:
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: '5'
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: '1'
+              run.tanzu.vmware.com/resolve-os-image: os-name=ubuntu, os-version=24.04
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 1
+                maxUnavailable: 1
+          variables:
+            overrides:
+              - name: vmClass
+                value: k8s-worker
+              - name: node
+                value:
+                  labels:
+                    department: engg
+                  firewall:
+                    inboundRules:
+                  # etcd access from workers
+                    - fromPort: 8472
+                      protocol: udp
+                      toPort: 8472
+                    - fromPort: 4240
+                      protocol: tcp
+                      toPort: 4240
+                    - fromPort: 4244
+                      protocol: tcp
+                      toPort: 4244
+                    - fromPort: 31235
+                      protocol: tcp
+                      toPort: 31235
+                    - protocol: icmp
+              - name: networks
+                value:
+                  nameservers:
+                    - 192.168.100.1
+                  searchDomains:
+                    - vkslab.internal
+              - name: resourceConfiguration
+                value:
+                  systemReserved:
+                    automatic: false
+    variables:
+    - name: node
+      value:
+        firewall:
+          inboundRules:
+            # etcd access from workers
+            - fromPort: 2379
+              protocol: tcp
+              toPort: 2380
+            - fromPort: 8472
+              protocol: udp
+              toPort: 8472
+            - fromPort: 4240
+              protocol: tcp
+              toPort: 4240
+            - fromPort: 4244
+              protocol: tcp
+              toPort: 4244
+            - fromPort: 31235
+              protocol: tcp
+              toPort: 31235
+            - protocol: icmp
+    - name: bootstrapAddons
+      value:
+        cniRef:
+          name: cilium
+          namespace: vmware-system-vks-public
+    - name: vmClass
+      value: k8s-master
+    - name: storageClass
+      value: vks-storage-policy
+    - name: osConfiguration
+      value:
+        ntp:
+          servers:
+            - ntp.broadcom.net
+    - name: kubernetes
+      value:
+        kubeProxyConfiguration:
+          enabled: false
+        security:
+          podSecurityStandard:
+            audit: "privileged"
+            auditVersion: "latest"
+            enforce: "privileged"
+            enforceVersion: "latest"
+            warn: "privileged"
+            warnVersion: "latest"
+        certificateRotation:
+          enabled: true
+          renewalDaysBeforeExpiry: 90
+    - name: networks
+      value:
+        nameservers:
+          - 192.168.100.1
+        searchDomains:
+          - vkslab.internal
+    - name: resourceConfiguration
+      value:
+        systemReserved:
+          automatic: false
+    - name: inPlaceUpdateStrategy
+      value: MinimizeSpareNodes
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+ name: water-wl01-cilium
+ namespace: water
+ annotations:
+   addons.kubernetes.vmware.com/package-install-destination: supervisor
+spec:
+ addonRef:
+   name: cilium
+ clusters:
+ - constraints:
+     expression: "cluster.cniRefName() == 'cilium'
+       && cluster.kubeProxyConfiguration().enabled == false"
+   selector:
+     matchLabels:
+       cluster.x-k8s.io/cluster-name: water-wl01
+ stopMatchingBehavior: Retain
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+ annotations:
+   clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+ name: water-wl01-cilium
+ namespace: water
+spec:
+ values:
+   MTU: 0
+   hubble:
+     enabled: true
+     relay:
+       enabled: true
+     ui:
+       enabled: true
+       service:
+         type: ClusterIP
+     metrics:
+       enabled: true
+   prometheus:
+     enabled: true
+   operator:
+     prometheus:
+       enabled: true
+   policyEnforcementMode: default
+   l7Proxy: true
+   ingressController:
+     enabled: true
+   egressGateway:
+     enabled: true
+   gatewayAPI:
+     enabled: true
+   bpf:
+     masquerade: true
+   loadBalancer:
+     acceleration: best-effort

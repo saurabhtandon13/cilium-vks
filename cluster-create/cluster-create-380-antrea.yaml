@@ -1,0 +1,278 @@
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: water-wl01
+  namespace: water
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks:
+        - 10.244.0.0/16
+    services:
+      cidrBlocks:
+        - 10.243.0.0/16
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.8.0
+      namespace: vmware-system-vks-public
+    version: v1.37.1---vmware.4-vkr.1
+    controlPlane:
+      replicas: 1
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: os-name=ubuntu, os-version=24.04
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: np01
+          metadata:
+            annotations:
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-max-size: '5'
+              cluster.x-k8s.io/cluster-api-autoscaler-node-group-min-size: '2'
+              run.tanzu.vmware.com/resolve-os-image: os-name=ubuntu, os-version=24.04
+          deletion:
+            order: Oldest
+          rollout:
+            strategy:
+              type: RollingUpdate
+              rollingUpdate:
+                maxSurge: 1
+                maxUnavailable: 1
+          variables:
+            overrides:
+              - name: vmClass
+                value: k8s-worker
+              - name: node
+                value:
+                  labels:
+                    department: engg
+              - name: volumes
+                value:
+                  - name: vol-containerd
+                    mountPath: /var/lib/containerd
+                    storageClass: vks-storage-policy
+                    capacity: 25Gi
+                  - name: vol-kubelet
+                    mountPath: /var/lib/kubelet
+                    storageClass: vks-storage-policy
+                    capacity: 25Gi
+              - name: networks
+                value:
+                  nameservers:
+                    - 192.168.100.1
+                  searchDomains:
+                    - vkslab.internal
+              - name: resourceConfiguration
+                value:
+                  systemReserved:
+                    automatic: false
+    variables:
+    - name: bootstrapAddons
+      value:
+        cniRef:
+          name: antrea
+          namespace: vmware-system-vks-public
+    - name: vmClass
+      value: k8s-master
+    - name: storageClass
+      value: vks-storage-policy
+    - name: vsphereOptions
+      value:
+        persistentVolumes:
+          availableStorageClasses:
+            - vks-storage-policy
+          defaultStorageClass: vks-storage-policy
+    - name: osConfiguration
+      value:
+        ntp:
+          servers:
+            - ntp.broadcom.net
+    - name: volumes
+      value:
+        - name: vol-containerd
+          mountPath: /var/lib/containerd
+          storageClass: vks-storage-policy
+          capacity: 20Gi
+        - name: vol-kubelet
+          mountPath: /var/lib/kubelet
+          storageClass: vks-storage-policy
+          capacity: 20Gi
+    - name: kubernetes
+      value:
+        kubeProxyConfiguration:
+          enabled: true
+        security:
+          podSecurityStandard:
+            audit: "privileged"
+            auditVersion: "latest"
+            enforce: "privileged"
+            enforceVersion: "latest"
+            warn: "privileged"
+            warnVersion: "latest"
+        certificateRotation:
+          enabled: true
+          renewalDaysBeforeExpiry: 90
+    - name: networks
+      value:
+        nameservers:
+          - 192.168.100.1
+        searchDomains:
+          - vkslab.internal
+    - name: resourceConfiguration
+      value:
+        systemReserved:
+          automatic: false
+    - name: inPlaceUpdateStrategy
+      value: MinimizeSpareNodes
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+ name: water-wl01-cert-manager
+ namespace: water
+ annotations:
+   clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+spec:
+ addonRef:
+   name: cert-manager
+ clusters:
+ - selector:
+     matchLabels:
+       cluster.x-k8s.io/cluster-name: water-wl01
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: water-wl01-istio
+  namespace: water # Your vSphere namespace
+  annotations:
+    clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+spec:
+  addonRef:
+    name: istio
+  clusters:
+  - selector:
+      matchLabels:
+        cluster.x-k8s.io/cluster-name: water-wl01
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+  annotations:
+    clusteraddon.addons.kubernetes.vmware.com/owned-for-deletion: "true"
+  name: water-wl01-istio
+  namespace: water  # Your vSphere namespace
+spec:
+  clusterName: water-wl01
+  values:
+    istio:
+      namespace: "istio-system"
+      ambientMode:
+        enabled: true
+        ztunnel:
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+      istioCNI:
+        enabled: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+      enableStrictMTLS: false
+      gateways:
+        egress:
+          enabled: true
+          namespace: "istio-egress"
+          priorityClassName: ""
+          replicas: 1
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          autoscaling:
+            enabled: true
+            minReplicas: 1
+            maxReplicas: 5
+        ingress:
+          enabled: true
+          namespace: "istio-ingress"
+          priorityClassName: ""
+          replicas: 1
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          autoscaling:
+            enabled: true
+            minReplicas: 1
+            maxReplicas: 5
+      pilot:
+        priorityClassName: ""
+        replicas: 1
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2048Mi
+        autoscaling:
+          enabled: true
+          minReplicas: 1
+          maxReplicas: 5
+      support:
+        priorityClassName: ""
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 256Mi
+      meshConfig:
+        connectTimeout: "10s"
+        ingressControllerMode: "STRICT"
+        accessLogFile: ""
+        trustDomain: "cluster.local"
+        trustDomainAliases: []
+        enablePrometheusMerge: true
+        meshID: "water-connect"
+        meshMTLS:
+          minProtocolVersion: "TLSV1_2"
+        enableDNSProxy: false
+        proxy:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 2000m
+              memory: 1024Mi
+        waypoint:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+        enableTracing: true
+        extensionProviders:
+          - name: jaeger
+            opentelemetry:
+              port: 4317
+              service: jaeger-collector.istio-system.svc.cluster.local
+          - name: zipkin
+            zipkin:
+              port: 4317
+              service: zipkin-collector.istio-system.svc.cluster.local
+        defaultProviders:
+          tracing:
+            - jaeger
+
